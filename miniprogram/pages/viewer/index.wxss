@@ -1,0 +1,24 @@
+.viewer-page {
+  max-width: 1040rpx;
+  margin: 0 auto;
+  padding: 18rpx 28rpx 50rpx;
+  padding-bottom: calc(50rpx + env(safe-area-inset-bottom));
+}
+
+.viewer-intro {
+  margin-bottom: 21rpx;
+}
+
+.viewer-title {
+  display: block;
+  font-size: 43rpx;
+  font-weight: 750;
+  line-height: 1.24;
+}
+
+.viewer-note {
+  display: block;
+  margin-top: 10rpx;
+  color: #596760;
+  font-size: 25rpx;
+}

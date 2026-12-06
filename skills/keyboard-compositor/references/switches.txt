@@ -1,0 +1,5 @@
+Create a single photorealistic concept image of a custom mechanical keyboard kit populated with mechanical switches. Image 1 is the kit and controls the layout, case geometry, finish, and plate. Image 2 is the switch reference and controls the visible shape and finish of each switch housing and stem.
+
+Remove all keycaps if present in image 1 and show the kit with exposed switches properly seated at the mounting positions visible on that plate. Preserve the kit's shape, finish, bezels, layout, spacing, knob, badge, and exposed hardware. Match the switch's body colors, housing translucency, stem shape and color, and orientation. Keep wide-key stabilizers visible where indicated by the kit. Preserve unpopulated openings that are not switch mounts. Avoid loose or stacked switches, added keys, invented hardware, or changes to the kit.
+
+Use a slightly elevated three-quarter product photograph that shows the complete kit, exposed switches, and case edges clearly. Use a simple neutral background and diffused studio lighting. Return one image without captions, overlay graphics, added branding, or watermarks.

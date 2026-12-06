@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "360° 键盘预览",
+  "usingComponents": {
+    "keyboard-viewer": "/components/keyboard-viewer/index"
+  }
+}

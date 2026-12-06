@@ -1,0 +1,79 @@
+.viewer {
+  color: #192e32;
+}
+
+.stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24rpx;
+  background: #131a1d;
+}
+
+.keyboard-canvas {
+  display: block;
+  width: 100%;
+  height: 402rpx;
+}
+
+.viewer-error {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 32rpx;
+  color: #e6eeee;
+  font-size: 26rpx;
+}
+
+.gesture-row,
+.control-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 22rpx;
+  gap: 16rpx;
+  flex-wrap: wrap;
+}
+
+.gesture-row {
+  color: #556969;
+  font-size: 24rpx;
+}
+
+.control-label {
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.options {
+  display: flex;
+  gap: 12rpx;
+}
+
+.option,
+.reset {
+  margin: 0;
+  border-radius: 12rpx;
+  font-size: 24rpx;
+}
+
+.option {
+  padding: 0 20rpx;
+  color: #23393a;
+  background: #edf2ef;
+}
+
+.option::after {
+  border: 0;
+}
+
+.option.selected {
+  color: #ffffff;
+  background: #27494a;
+}
+
+.reset[plain] {
+  padding: 0 16rpx;
+  color: #38534f;
+  border: 1px solid #b6c6c1;
+}

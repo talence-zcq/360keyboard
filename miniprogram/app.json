@@ -1,0 +1,18 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/viewer/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "键盘搭配",
+    "navigationBarBackgroundColor": "#f4f2ec",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f4f2ec"
+  },
+  "networkTimeout": {
+    "request": 55000,
+    "downloadFile": 25000
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

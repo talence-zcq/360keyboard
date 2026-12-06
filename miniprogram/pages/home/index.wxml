@@ -1,0 +1,81 @@
+<view class="workspace">
+  <view class="hero">
+    <text class="hero-title">搭配工作台</text>
+    <text class="hero-copy">上传键盘部件照片，预览组装后的搭配效果。</text>
+    <navigator class="viewer-link" url="/pages/viewer/index" hover-class="viewer-link-pressed">
+      <text>试用 360° 键盘模型</text>
+      <text class="chevron" aria-hidden="true">→</text>
+    </navigator>
+  </view>
+
+  <view class="panel">
+    <view class="section-head">
+      <text class="section-title">搭配方式</text>
+    </view>
+    <view class="mode-picker">
+      <button class="mode {{mode === 'keycaps' ? 'selected' : ''}}" data-mode="keycaps"
+        aria-label="{{mode === 'keycaps' ? '已选套件加键帽' : '选择套件加键帽'}}"
+        bindtap="selectMode" disabled="{{busy || choosing}}">
+        <text class="mode-title">套件 + 键帽</text>
+        <text class="mode-copy">整键盘外观</text>
+      </button>
+      <button class="mode {{mode === 'switches' ? 'selected' : ''}}" data-mode="switches"
+        aria-label="{{mode === 'switches' ? '已选套件加轴体' : '选择套件加轴体'}}"
+        bindtap="selectMode" disabled="{{busy || choosing}}">
+        <text class="mode-title">套件 + 轴体</text>
+        <text class="mode-copy">裸轴安装效果</text>
+      </button>
+    </view>
+  </view>
+
+  <view class="panel upload-panel">
+    <view class="section-head">
+      <text class="section-title">参考照片</text>
+      <button wx:if="{{photos.kit || photos.keycaps || photos.switches}}" class="reset-button"
+        bindtap="reset" disabled="{{busy || choosing}}">清空</button>
+    </view>
+    <text class="section-note">每类选择一张，尽量露出完整轮廓。</text>
+    <view class="photo-grid">
+      <view wx:for="{{slots}}" wx:key="key" class="photo-slot">
+        <button class="photo-target {{photos[item.key] ? 'photo-selected' : ''}}"
+          data-slot="{{item.key}}" bindtap="choosePhoto" disabled="{{busy || choosing}}"
+          aria-label="{{(photos[item.key] ? '更换' : '添加') + item.label + '照片'}}">
+          <image wx:if="{{photos[item.key]}}" src="{{photos[item.key]}}" mode="aspectFill" class="photo-thumbnail" />
+          <view wx:else class="photo-placeholder">
+            <view class="part-icon icon-{{item.key}}" aria-hidden="true"></view>
+            <text class="add-label">添加</text>
+          </view>
+        </button>
+        <button wx:if="{{photos[item.key]}}" class="remove-photo" data-slot="{{item.key}}"
+          disabled="{{busy || choosing}}" bindtap="removePhoto" aria-label="{{'移除' + item.label + '照片'}}">×</button>
+        <text class="photo-label">{{item.label}}</text>
+        <text class="photo-state {{item.key === 'kit' || item.key === mode ? 'required' : ''}}">
+          {{item.key === 'kit' || item.key === mode ? '必选' : mode === 'switches' ? '键帽模式使用' : '可选'}}
+        </text>
+      </view>
+    </view>
+    <text class="file-note">JPG、PNG、WebP · 单张不超过 4 MB</text>
+
+    <button class="generate" bindtap="generate" loading="{{busy}}"
+      disabled="{{busy || choosing || !photos.kit || !photos[mode]}}">{{busy ? '生成中' : '生成效果图'}}</button>
+    <text wx:if="{{busy}}" class="status" aria-live="polite">{{statusText}}</text>
+    <text wx:elif="{{!photos.kit || !photos[mode]}}" class="status">
+      {{mode === 'keycaps' ? '添加套件和键帽照片后即可生成' : '添加套件和轴体照片后即可生成'}}
+    </text>
+    <text wx:else class="status">点击生成后，参考照片会提交给生成服务处理。</text>
+    <view wx:if="{{error}}" class="error" aria-live="polite">{{error}}</view>
+  </view>
+
+  <view wx:if="{{results[mode]}}" class="panel result-panel" id="render-result">
+    <view class="section-head">
+      <text class="section-title">搭配效果图</text>
+      <text wx:if="{{results[mode].demo}}" class="demo-label">演示样图</text>
+    </view>
+    <button class="result-preview" bindtap="preview" aria-label="查看大图">
+      <image class="result-image" src="{{results[mode].filePath}}" mode="widthFix" binderror="resultImageError" />
+    </button>
+    <text class="section-note">
+      {{results[mode].demo ? '当前服务为演示模式，展示固定样图。' : 'AI 生成效果图仅供外观参考。'}}
+    </text>
+  </view>
+</view>

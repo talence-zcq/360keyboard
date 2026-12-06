@@ -1,0 +1,14 @@
+{
+  "description": "键盘搭配微信小程序",
+  "projectname": "360keyboard",
+  "appid": "touristappid",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "miniprogram/",
+  "libVersion": "3.7.8",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "minified": true,
+    "postcss": true
+  }
+}

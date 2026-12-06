@@ -1,0 +1,7 @@
+Create a single photorealistic concept image of one assembled custom mechanical keyboard. Image 1 is the keyboard kit and controls the product's shape and layout. Image 2 is the keycap set and controls the visible keycap profiles, colors, legends, patterns, and accent distribution.
+
+Preserve the case silhouette, case color and finish, bezels, seam lines, mounting positions, stabilizer positions, layout, key count, spacing, knob, badge, and exposed hardware as visible in image 1. Assemble the keycaps from image 2 in their appropriate positions on that kit. Match the sizes of the spacebar, shifts, modifiers, and any split or stepped keys to the kit. Keep the geometry and text of clearly legible legends as close to image 2 as possible. Leave unreadable markings subdued. Fit every cap in a straight row at the correct orientation without duplicate keys, dangling keycaps, or accessories.
+
+{{SWITCH_REFERENCE}}
+
+Use a slightly elevated three-quarter product photograph, framing the entire keyboard with a clean neutral background and diffused studio light. Keep material colors close to the references. Return one image without captions, overlay graphics, added branding, or watermarks.

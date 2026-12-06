@@ -1,0 +1,39 @@
+<view class="viewer">
+  <view class="stage">
+    <canvas
+      id="keyboardCanvas"
+      class="keyboard-canvas"
+      type="webgl"
+      disable-scroll="{{true}}"
+      bindtouchstart="beginOrbit"
+      catchtouchmove="moveOrbit"
+      bindtouchend="endOrbit"
+      bindtouchcancel="endOrbit"
+    />
+    <view class="viewer-error" wx:if="{{viewerError}}">当前环境无法使用 3D 预览，请在支持 WebGL 的微信客户端重试。</view>
+  </view>
+  <view class="gesture-row" wx:if="{{!viewerError}}">
+    <text>拖动旋转 · 双指缩放</text>
+    <button class="reset" bindtap="resetOrbit" size="mini" plain="{{true}}">重置视角</button>
+  </view>
+  <view class="control-row">
+    <text class="control-label">展示部件</text>
+    <view class="options">
+      <button class="option {{!showSwitches ? 'selected' : ''}}" size="mini" data-part="keycaps" bindtap="selectPart">键帽</button>
+      <button class="option {{showSwitches ? 'selected' : ''}}" size="mini" data-part="switches" bindtap="selectPart">轴体</button>
+    </view>
+  </view>
+  <view class="control-row">
+    <text class="control-label">示例配色</text>
+    <view class="options">
+      <button
+        class="option {{activePalette === index ? 'selected' : ''}}"
+        wx:for="{{palettes}}"
+        wx:key="name"
+        size="mini"
+        data-index="{{index}}"
+        bindtap="selectPalette"
+      >{{item.name}}</button>
+    </view>
+  </view>
+</view>

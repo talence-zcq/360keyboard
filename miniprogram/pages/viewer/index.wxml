@@ -1,0 +1,7 @@
+<view class="viewer-page">
+  <view class="viewer-intro">
+    <text class="viewer-title">通用键盘模型</text>
+    <text class="viewer-note">拖动查看键盘的各个角度。这里使用内置的键盘模型，与上传的照片分别预览。</text>
+  </view>
+  <keyboard-viewer />
+</view>
